@@ -10,3 +10,7 @@ test('category filtering', () => {
   assert.equal(lib.filterCategory([{category:'Fiction'},{category:'History'}], 'fiction').length, 1);
 });
 
+test('author filtering', () => {
+  assert.equal(lib.filterAuthor([{author:'Ada Lovelace'},{author:'Jane'}], 'lovelace').length, 1);
+});
+
