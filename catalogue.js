@@ -56,3 +56,12 @@ export function priceBounds(books) {
   return { min: Math.min(...books.map(b => b.price)), max: Math.max(...books.map(b => b.price)) };
 }
 
+
+export function queryBooks(books, query = {}) {
+  let result = searchBooks(books, query.q);
+  result = filterCategory(result, query.category);
+  result = filterAuthor(result, query.author);
+  result = filterPrice(result, query.min === undefined ? 0 : Number(query.min), query.max === undefined ? Infinity : Number(query.max));
+  return paginateBooks(sortBooks(result, query.sort), query.page, query.limit);
+}
+
