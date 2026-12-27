@@ -39,3 +39,8 @@ export function paginateBooks(books, page = 1, limit = 20) {
   return { items: books.slice((number - 1) * size, number * size), total: books.length, page: number, limit: size };
 }
 
+
+export function listCategories(books) {
+  return [...new Set(books.map(b => b.category).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+}
+
