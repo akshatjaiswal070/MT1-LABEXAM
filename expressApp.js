@@ -1,4 +1,5 @@
 import express from 'express';
+import { queryBooks, listCategories, catalogueStats } from './catalogue.js';
 
 const app = express();
 const PORT = 4000;
@@ -22,7 +23,12 @@ function validateBook(body, { requiredFields = ['title', 'author', 'price'] } = 
   return null;
 }
 
-app.get('/books', (request, response) => response.json(books));
+app.get('/books', (request, response) => {
+  if (!Object.keys(request.query).length) return response.json(books);
+  return response.json(queryBooks(books, request.query));
+});
+app.get('/catalogue/categories', (request, response) => response.json(listCategories(books)));
+app.get('/catalogue/stats', (request, response) => response.json(catalogueStats(books)));
 
 app.get('/books/:id', (request, response) => {
   const id = Number(request.params.id);
