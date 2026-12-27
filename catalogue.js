@@ -32,3 +32,10 @@ export function sortBooks(books, sort = 'title') {
   return [...books].sort(compare[sort] ?? compare.title);
 }
 
+
+export function paginateBooks(books, page = 1, limit = 20) {
+  const size = Math.max(1, Math.min(100, Math.trunc(Number(limit)) || 20));
+  const number = Math.max(1, Math.trunc(Number(page)) || 1);
+  return { items: books.slice((number - 1) * size, number * size), total: books.length, page: number, limit: size };
+}
+
