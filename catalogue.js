@@ -10,3 +10,9 @@ export function filterCategory(books, category = '') {
   return value ? books.filter(b => String(b.category).toLowerCase() === value) : [...books];
 }
 
+
+export function filterAuthor(books, author = '') {
+  const value = String(author).trim().toLowerCase();
+  return value ? books.filter(b => String(b.author).toLowerCase().includes(value)) : [...books];
+}
+
