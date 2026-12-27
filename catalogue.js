@@ -44,3 +44,9 @@ export function listCategories(books) {
   return [...new Set(books.map(b => b.category).filter(Boolean))].sort((a,b) => a.localeCompare(b));
 }
 
+
+export function catalogueStats(books) {
+  const totalPrice = books.reduce((sum, b) => sum + b.price, 0);
+  return { count: books.length, totalPrice, averagePrice: books.length ? totalPrice / books.length : 0 };
+}
+
