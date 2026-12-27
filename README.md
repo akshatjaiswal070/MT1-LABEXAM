@@ -64,3 +64,16 @@ curl -X POST http://localhost:4000/books \
 ```
 
 Data resets to the sample records whenever its server process restarts. The `screenshots/` directory contains the submitted `http-home.png` browser capture.
+
+
+## Catalogue browsing
+
+The Express `GET /books` endpoint retains its array response when no query
+parameters are supplied. With parameters it returns `items`, `total`, `page`
+and `limit`. Supported parameters are `q`, `category`, `author`, `min`,
+`max`, `sort`, `page` and `limit`. Sort options include `title`, `author`,
+`price` and `price-desc`.
+
+`GET /catalogue/categories` lists categories and `GET /catalogue/stats`
+returns catalogue counts and prices. Run the helper tests with
+`node --test catalogue.test.js`.

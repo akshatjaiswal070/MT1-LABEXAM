@@ -42,3 +42,8 @@ test('price bounds', () => {
   assert.deepEqual(lib.priceBounds([{price:3},{price:8}]), {min:3,max:8});
 });
 
+test('combined catalogue queries', () => {
+  const books = [{title:'Dune',author:'Herbert',category:'Fiction',price:5},{title:'Other',author:'X',category:'History',price:9}];
+  assert.equal(lib.queryBooks(books,{q:'dune',category:'fiction'}).items[0].title,'Dune');
+});
+
