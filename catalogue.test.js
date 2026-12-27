@@ -28,3 +28,7 @@ test('catalogue pagination', () => {
   assert.deepEqual(lib.paginateBooks([1,2,3],2,2), {items:[3],total:3,page:2,limit:2});
 });
 
+test('category listing', () => {
+  assert.deepEqual(lib.listCategories([{category:'B'},{category:'A'},{category:'B'}]), ['A','B']);
+});
+
