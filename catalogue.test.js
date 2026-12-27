@@ -18,3 +18,9 @@ test('price range filtering', () => {
   assert.deepEqual(lib.filterPrice([{price:0},{price:10},{price:20}], 0, 10), [{price:0},{price:10}]);
 });
 
+test('book sorting', () => {
+  const books = [{title:'B',price:3},{title:'A',price:5}];
+  assert.equal(lib.sortBooks(books,'price-desc')[0].price,5);
+  assert.equal(books[0].title,'B');
+});
+
