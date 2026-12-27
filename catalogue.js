@@ -16,3 +16,8 @@ export function filterAuthor(books, author = '') {
   return value ? books.filter(b => String(b.author).toLowerCase().includes(value)) : [...books];
 }
 
+
+export function filterPrice(books, min = 0, max = Infinity) {
+  return books.filter(b => b.price >= min && b.price <= max);
+}
+
