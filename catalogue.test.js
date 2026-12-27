@@ -32,3 +32,8 @@ test('category listing', () => {
   assert.deepEqual(lib.listCategories([{category:'B'},{category:'A'},{category:'B'}]), ['A','B']);
 });
 
+test('catalogue statistics', () => {
+  assert.deepEqual(lib.catalogueStats([]), {count:0,totalPrice:0,averagePrice:0});
+  assert.equal(lib.catalogueStats([{price:2},{price:4}]).averagePrice,3);
+});
+
