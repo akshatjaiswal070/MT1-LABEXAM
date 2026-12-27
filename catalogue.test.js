@@ -14,3 +14,7 @@ test('author filtering', () => {
   assert.equal(lib.filterAuthor([{author:'Ada Lovelace'},{author:'Jane'}], 'lovelace').length, 1);
 });
 
+test('price range filtering', () => {
+  assert.deepEqual(lib.filterPrice([{price:0},{price:10},{price:20}], 0, 10), [{price:0},{price:10}]);
+});
+
