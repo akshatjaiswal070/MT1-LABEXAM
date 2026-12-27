@@ -21,3 +21,14 @@ export function filterPrice(books, min = 0, max = Infinity) {
   return books.filter(b => b.price >= min && b.price <= max);
 }
 
+
+export function sortBooks(books, sort = 'title') {
+  const compare = {
+    title: (a,b) => a.title.localeCompare(b.title),
+    author: (a,b) => a.author.localeCompare(b.author),
+    price: (a,b) => a.price - b.price,
+    'price-desc': (a,b) => b.price - a.price,
+  };
+  return [...books].sort(compare[sort] ?? compare.title);
+}
+
