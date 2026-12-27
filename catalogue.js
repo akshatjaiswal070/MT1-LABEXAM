@@ -50,3 +50,9 @@ export function catalogueStats(books) {
   return { count: books.length, totalPrice, averagePrice: books.length ? totalPrice / books.length : 0 };
 }
 
+
+export function priceBounds(books) {
+  if (!books.length) return null;
+  return { min: Math.min(...books.map(b => b.price)), max: Math.max(...books.map(b => b.price)) };
+}
+
