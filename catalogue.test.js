@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as lib from './catalogue.js';
+
+test('book text search', () => {
+  assert.deepEqual(lib.searchBooks([{title:'Dune',author:'Herbert'}], ' HERB ').map(b=>b.title), ['Dune']);
+});
+
