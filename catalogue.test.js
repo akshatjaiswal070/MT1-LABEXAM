@@ -37,3 +37,8 @@ test('catalogue statistics', () => {
   assert.equal(lib.catalogueStats([{price:2},{price:4}]).averagePrice,3);
 });
 
+test('price bounds', () => {
+  assert.equal(lib.priceBounds([]),null);
+  assert.deepEqual(lib.priceBounds([{price:3},{price:8}]), {min:3,max:8});
+});
+
