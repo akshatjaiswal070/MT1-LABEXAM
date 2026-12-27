@@ -6,3 +6,7 @@ test('book text search', () => {
   assert.deepEqual(lib.searchBooks([{title:'Dune',author:'Herbert'}], ' HERB ').map(b=>b.title), ['Dune']);
 });
 
+test('category filtering', () => {
+  assert.equal(lib.filterCategory([{category:'Fiction'},{category:'History'}], 'fiction').length, 1);
+});
+
